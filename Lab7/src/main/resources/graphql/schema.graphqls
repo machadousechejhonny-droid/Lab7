@@ -1,0 +1,51 @@
+enum CreditCategory {
+    PERSONAL
+    MORTGAGE
+    VEHICLE
+    BUSINESS
+}
+
+enum CreditStatus {
+    PENDING
+    APPROVED
+    ACTIVE
+    PAID
+    DEFAULTED
+}
+
+type Client {
+    id: ID!
+    fullName: String!
+    documentId: String!
+    email: String!
+    credits: [Credit!]!
+}
+
+type Credit {
+    id: ID!
+    category: CreditCategory!
+    amount: Float!
+    interestRate: Float!
+    termMonths: Int!
+    status: CreditStatus!
+    grantedAt: String!
+    client: Client!
+}
+
+type Query {
+    creditById(id: ID!): Credit
+    creditsByCategory(category: CreditCategory!): [Credit]
+    allCredits: [Credit]
+    clientById(id: ID!): Client
+}
+
+type Mutation {
+    registerClient(fullName: String!, documentId: String!, email: String!): Client
+    grantCredit(
+        clientId: ID!
+        category: CreditCategory!
+        amount: Float!
+        interestRate: Float!
+        termMonths: Int!
+    ): Credit
+}
